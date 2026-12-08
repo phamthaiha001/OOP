@@ -1,6 +1,7 @@
 #include<iostream>
 #include<string>
 
+class HoaDon;
 using namespace std;
 class NguoiBan{
     string HoTen;
@@ -8,7 +9,9 @@ class NguoiBan{
     string DiaChi;
     int MaSoThue;
     int SDT;
+
     public:
+    friend class HoaDon;
     NguoiBan();
     void in();
     void nhap();
@@ -42,6 +45,7 @@ class NguoiMua{
     int SDT;
 
     public:
+    friend class HoaDon;
     NguoiMua();
     void in();
     void nhap();
@@ -57,6 +61,7 @@ void NguoiMua::nhap(){
     cout << "Nhap ID: "; cin >> ID;
     cout << "Nhap Dia Chi: "; getline(cin >> ws, DiaChi);
     cout << "Nhap So Dien Thoai: "; cin >> SDT;
+    cout << endl;
 }
 void NguoiMua::in(){
     cout << "Ten Nguoi Ban: " << HoTen << endl;
@@ -93,6 +98,7 @@ void MatHang::nhap(){
     cout << "Nhap So Luong: "; cin >> SoLuong;
     cout << "Nhap Don Gia: "; cin >> DonGia;
     cout << "Nhap Don Vi Tinh: "; getline(cin >> ws, DonViTinh);
+    cout << endl;
 }
 void MatHang::in(){
     cout << "Ten hang: " << TenHang << "\n";
@@ -119,6 +125,8 @@ class HoaDon{
         }
         return tong;
     };
+    void SX();
+
 };
 
 HoaDon::HoaDon(){
@@ -127,32 +135,46 @@ HoaDon::HoaDon(){
     a = NULL;
 }
 void HoaDon::nhap(){
-    cout << "Nhap thong tin nguoi ban: \n";
+    cout << "Nhap thong tin nguoi ban: ";
     X.nhap();
-    cout << "Nhap thong tin nguoi mua: \n";
+    cout << "Nhap thong tin nguoi mua: ";
     Y.nhap();
     cout << "Nhap so loai mat hang: \n";
     cin >> SoLoaiMatHang;
     a = new MatHang[SoLoaiMatHang];
     for(int i = 0; i<SoLoaiMatHang;i++){
         a[i].nhap();
+        
     }
+    cout << endl;
 }
 void HoaDon::in(){
     cout << "Thong tin nguoi ban: \n";
     X.in();
     cout << "Thong tin nguoi mua: \n";
     Y.in();
+    SX();
     cout << "Thong tin mat hang: \n";
     for(int i = 0; i<SoLoaiMatHang;i++){
         a[i].in();
     }
     cout << "Tong So Tien: " << TongTien() << '\n';
 }
-
+void HoaDon::SX(){
+    for(int i = 0; i < SoLoaiMatHang-1;i++){
+        for(int j = 1; j<SoLoaiMatHang;j++){
+            if(a[i].TenHang < a[j].TenHang){
+                string ia = a[i].TenHang;
+                a[i].TenHang = a[j].TenHang;
+                a[j].TenHang = ia;
+            }
+        }
+    }
+}
 
 int main(){
     HoaDon ae;
+    
     ae.nhap();
     ae.in();
     return 0;
