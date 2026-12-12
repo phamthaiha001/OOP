@@ -103,7 +103,7 @@ class BaiDoXe{
 
 BaiDoXe::BaiDoXe(){
     ID_BaiDoXe = 0;
-    char KichCo = 's';
+    KichCo = 's';
     SoLuong_PT = 0;
     Capacity = 1;
     PT = new PhuongTien*[Capacity];
