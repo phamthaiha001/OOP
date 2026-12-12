@@ -642,7 +642,7 @@ void SystemInterface::runMenu(){
             PhiTrungBinh();
             break;
         case 9:
-            std::cout<< "Goodbye gay";
+            std::cout<< "Adios";
             break;
         default:
             std::cout<< "No";
