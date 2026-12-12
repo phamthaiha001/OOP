@@ -435,7 +435,7 @@ void SystemInterface::ThemXe(){
                 while(isVehicleIDExists(MaXe)){//de phong van tao ra ma da ton tai roi;
                     MaXe = generateRandomID();
                 }
-            std::cout<< "Ma bai da ton tai. Ma moi duoc gan se la: " << MaXe << '\n';
+            std::cout<< "Ma xe da ton tai. Ma moi duoc gan se la: " << MaXe << '\n';
         }   
 
             std::cout << "Loai (Car/Motorcycle/Bicycle): "; std::cin >> LoaiXe;
@@ -642,10 +642,10 @@ void SystemInterface::runMenu(){
             PhiTrungBinh();
             break;
         case 9:
-            std::cout<< "See u l8ter";
+            std::cout<< "Goodbye gay";
             break;
         default:
-            std::cout<< "Kys";
+            std::cout<< "No";
             return;
             break;
         }
