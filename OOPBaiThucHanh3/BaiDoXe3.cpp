@@ -383,13 +383,13 @@ int SystemInterface::generateRandomID() const{
     return id;
 }
 void SystemInterface::TaoBaiDo(){
-        if(SoLuong_BaiDo>DoChua_BaiDo){
+        if(SoLuong_BaiDo>=DoChua_BaiDo){
             ResizeSystem(DoChua_BaiDo*2);
         }
         int Ma;
         char KT;
         std::cout << "Ma bai: ";
-        std:: cin >> Ma;
+
         while (!(std::cin >> Ma)){//dung cho int/so 
             std::cin.clear();
             std::cin.ignore();
