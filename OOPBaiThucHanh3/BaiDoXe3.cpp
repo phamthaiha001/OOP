@@ -465,7 +465,6 @@ void SystemInterface::ThemXe(){
                     << " || Kinh phi: " << std::fixed << std::setprecision(2) << v.TinhPhi() << '\n';
                     break;
                 }
-                return;
             }
 }
 void SystemInterface::XoaBaiDo(){
@@ -647,7 +646,6 @@ void SystemInterface::runMenu(){
         default:
             std::cout<< "No";
             return;
-            break;
         }
     }while(chon!=9);
 }
